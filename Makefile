@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help install build test lint audit check demo-php demo-cli demo-franken clean
+.PHONY: help install build test e2e lint audit check demo-php demo-cli demo-franken clean
 
 BROWSERS := chrome firefox safari
 
@@ -47,6 +47,10 @@ build: ## Build dist/<browser>
 
 test: ## Run the unit tests
 	@node --test tests/unit/
+
+e2e: ## Run the end-to-end tests in Chromium against the demo
+	@node scripts/build.js chrome > /dev/null
+	@npx --no-install playwright test
 
 # No web-ext lint: addons-linter parses HTML with cheerio, which still depends
 # on a vulnerable domutils (GHSA-42h4-gpjh-8xhf), and forcing domutils 4 breaks
