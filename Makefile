@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help install build test e2e lint audit check demo-php demo-cli demo-franken clean
+.PHONY: help install build safari-app test e2e lint audit check demo-php demo-cli demo-franken clean
 
 BROWSERS := chrome firefox safari
 
@@ -44,6 +44,16 @@ install: ## Install the development dependencies (Node.js >= 24.2)
 
 build: ## Build dist/<browser>
 	@node scripts/build.js $(BROWSER)
+
+# Signed for this Mac only (ad hoc): enough to run it locally, not to ship it.
+safari-app: ## Build the Safari app into dist/xcode (macOS, Xcode 27)
+	@node scripts/build.js safari > /dev/null
+	@xcodebuild -quiet -project "platforms/safari-app/Symfony Dev Tools.xcodeproj" -scheme "Symfony Dev Tools" \
+		-configuration Release -destination 'generic/platform=macOS' -derivedDataPath dist/xcode \
+		CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= \
+		MARKETING_VERSION=$$(node -p 'require("./package.json").version') > dist/xcode.log 2>&1 \
+		|| { cat dist/xcode.log; exit 1; }
+	@printf "Built $(GREEN)dist/xcode/Build/Products/Release/Symfony Dev Tools.app$(RESET)\n"
 
 test: ## Run the unit tests
 	@node --test tests/unit/

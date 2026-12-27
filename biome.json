@@ -9,6 +9,7 @@
       "!demo/var",
       "!demo/vendor",
       "!tests/fixtures",
+      "!platforms/safari-app/App/Assets.xcassets",
       "!**/*.md"
     ]
   },

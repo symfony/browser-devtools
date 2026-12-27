@@ -1,0 +1,79 @@
+/*
+ * This file is part of the Symfony package.
+ *
+ * (c) Fabien Potencier <fabien@symfony.com>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+:root {
+  color-scheme: light dark;
+}
+
+* {
+  -webkit-user-select: none;
+  cursor: default;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  height: 100%;
+  margin: 0 40px;
+  /* biome-ignore lint/a11y/useGenericFontNames: a WebKit system font keyword is a complete font, not a family. */
+  font: -apple-system-short-body;
+  text-align: center;
+}
+
+h1,
+h2,
+p,
+ol {
+  margin: 0;
+}
+
+h1 {
+  /* biome-ignore lint/a11y/useGenericFontNames: a WebKit system font keyword is a complete font, not a family. */
+  font: -apple-system-headline;
+}
+
+.help {
+  display: grid;
+  gap: 8px;
+  max-width: 36rem;
+  margin-top: 16px;
+  text-align: left;
+
+  & h2 {
+    /* biome-ignore lint/a11y/useGenericFontNames: a WebKit system font keyword is a complete font, not a family. */
+    font: -apple-system-subheadline;
+  }
+
+  & ol {
+    display: grid;
+    gap: 6px;
+    padding-left: 24px;
+  }
+
+  & p {
+    opacity: 0.75;
+  }
+}
+
+body:not(.state-on, .state-off) :is(.state-on, .state-off),
+body.state-on :is(.state-off, .state-unknown),
+body.state-off :is(.state-on, .state-unknown) {
+  display: none;
+}
+
+button {
+  font-size: 1em;
+}
