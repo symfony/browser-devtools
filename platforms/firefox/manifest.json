@@ -3,6 +3,11 @@
     "name": "Symfony",
     "url": "https://symfony.com"
   },
+  "background": {
+    "scripts": ["background/main.js"],
+    "type": "module"
+  },
+  "permissions": ["notifications", "webRequestBlocking"],
   "browser_specific_settings": {
     "gecko": {
       "id": "browser-devtools@symfony.com",
@@ -14,5 +19,11 @@
     "gecko_android": {
       "strict_min_version": "142.0"
     }
-  }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["blank.html", "blank.css"],
+      "matches": ["http://*/*", "https://*/*"]
+    }
+  ]
 }

@@ -29,5 +29,13 @@
         "noUndeclaredVariables": "error"
       }
     }
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["tests/**"],
+      "javascript": {
+        "globals": ["chrome"]
+      }
+    }
+  ]
 }

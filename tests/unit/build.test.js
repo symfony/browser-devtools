@@ -97,6 +97,20 @@ describe('build', () => {
   });
 });
 
+// Firefox warns about use_dynamic_url; Chrome needs it, its extension ids
+// being the same on every install, which a page could probe.
+test('hides the extension id behind a dynamic url in Chrome only', async () => {
+  const resources = {};
+  for (const browser of ['chrome', 'firefox', 'safari']) {
+    const out = await mkdtemp(path.join(tmpdir(), 'build-'));
+    await build(browser, { out });
+    const manifest = JSON.parse(await readFile(path.join(out, browser, 'manifest.json'), 'utf8'));
+    resources[browser] = manifest.web_accessible_resources.map((entry) => entry.use_dynamic_url ?? false);
+    await rm(out, { recursive: true, force: true });
+  }
+  assert.deepEqual(resources, { chrome: [true], firefox: [false], safari: [false] });
+});
+
 // Requests from private windows must not outlive them in the history.
 test('keeps every browser out of private windows', async () => {
   const incognito = {};

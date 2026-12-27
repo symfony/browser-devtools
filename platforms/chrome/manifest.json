@@ -1,3 +1,15 @@
 {
-  "minimum_chrome_version": "138"
+  "background": {
+    "service_worker": "background/main.js",
+    "type": "module"
+  },
+  "permissions": ["notifications", "declarativeNetRequestWithHostAccess"],
+  "minimum_chrome_version": "138",
+  "web_accessible_resources": [
+    {
+      "resources": ["blank.html", "blank.css"],
+      "matches": ["http://*/*", "https://*/*"],
+      "use_dynamic_url": true
+    }
+  ]
 }
