@@ -1,0 +1,70 @@
+<!doctype html>
+<!--
+  This file is part of the Symfony package.
+
+  (c) Fabien Potencier <fabien@symfony.com>
+
+  For the full copyright and license information, please view the LICENSE
+  file that was distributed with this source code.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Symfony</title>
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <main class="split" id="split">
+      <section class="requests" aria-label="Profiled requests">
+        <div class="search">
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" /><path d="M10.5 10.5 14 14" /></svg>
+          <input id="query" type="search" aria-label="Filter requests" placeholder="Filter: path, route, 500, 4xx, post, xhr, polled" autocomplete="off" spellcheck="false" />
+          <button id="clear" type="button" class="icon-button" disabled title="Clear history for this site" aria-label="Clear history">
+            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4h10M6 4V2.5h4V4M4.5 4l.6 9h5.8l.6-9" /></svg>
+          </button>
+        </div>
+        <p id="error" class="error" role="alert" hidden></p>
+        <div id="entries" role="listbox" tabindex="0" aria-label="Requests"></div>
+        <p id="empty" class="empty">No profiled request yet.</p>
+      </section>
+
+      <!-- biome-ignore lint/a11y/useSemanticElements: This focusable separator resizes panes with arrow keys and pointer dragging. -->
+      <div class="divider" id="divider" role="separator" aria-orientation="vertical" aria-label="Resize" aria-valuemin="220" aria-valuenow="340" tabindex="0"></div>
+
+      <section class="profile" aria-label="Profile">
+        <header class="head" id="head" hidden>
+          <span id="head-status" class="status"></span>
+          <span id="head-method" class="method"></span>
+          <span id="head-url" class="url"></span>
+          <span id="head-figures" class="figures"></span>
+          <span id="head-token" class="token"></span>
+          <!-- biome-ignore lint/a11y/useValidAnchor: The selected profile URL is assigned before the header is shown. -->
+          <a id="open-tab" class="icon-button" target="_blank" rel="noopener" title="Open in a tab">
+            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 3H3v10h10V9.5M9 3h4v4M13 3 7.5 8.5" /></svg><span class="sr-only">Open in a tab</span>
+          </a>
+        </header>
+        <div class="body">
+          <nav class="rail" id="rail" aria-label="Profiler panels"></nav>
+          <div id="frame-warning" role="status" hidden>
+            <strong>Can’t display this profile here</strong>
+            <p id="frame-reason"></p>
+            <div class="frame-actions">
+              <!-- biome-ignore lint/a11y/useValidAnchor: Set from the selected profile before showing the message. -->
+              <a id="frame-open" target="_blank" rel="noopener">Open in a new tab</a>
+              <button id="frame-retry" type="button">Retry</button>
+            </div>
+          </div>
+          <iframe
+            id="frame"
+            name="symfony-devtools-profiler"
+            title="Symfony profiler"
+            sandbox="allow-same-origin allow-scripts allow-forms allow-popups"
+          ></iframe>
+        </div>
+        <p id="hint" class="empty">Select a request.</p>
+      </section>
+    </main>
+
+    <script type="module" src="panel.js"></script>
+  </body>
+</html>

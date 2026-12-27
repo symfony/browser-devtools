@@ -49,5 +49,6 @@
       "js": ["content/profiler-frame.js"],
       "run_at": "document_start"
     }
-  ]
+  ],
+  "devtools_page": "devtools/devtools.html"
 }
