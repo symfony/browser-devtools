@@ -20,7 +20,8 @@
   ],
   "optional_host_permissions": ["http://*/*", "https://*/*"],
   "action": {
-    "default_title": "Symfony Dev Tools"
+    "default_title": "Symfony Dev Tools",
+    "default_popup": "popup/popup.html"
   },
   "content_scripts": [
     {
@@ -50,5 +51,9 @@
       "run_at": "document_start"
     }
   ],
-  "devtools_page": "devtools/devtools.html"
+  "devtools_page": "devtools/devtools.html",
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  }
 }

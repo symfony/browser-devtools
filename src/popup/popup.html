@@ -1,0 +1,67 @@
+<!doctype html>
+<!--
+  This file is part of the Symfony package.
+
+  (c) Fabien Potencier <fabien@symfony.com>
+
+  For the full copyright and license information, please view the LICENSE
+  file that was distributed with this source code.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Symfony Dev Tools</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="brand">
+      <div class="brand-title"><img src="../icons/symfony.svg" width="20" height="20" alt="" /><strong>Symfony Dev Tools</strong></div>
+      <nav aria-label="Extension links">
+        <!-- biome-ignore lint/a11y/useValidAnchor: The current profile URL is assigned before this link is shown. -->
+        <a id="profile-link" class="profile-link" href="#" target="_blank" rel="noopener" hidden>Open profiler</a>
+      </nav>
+    </header>
+    <section id="no-site" class="section" hidden><p class="muted">No site on this tab.</p></section>
+    <section id="failed" class="section" hidden><p class="muted">The extension could not read this tab. Close and reopen this popup to try again.</p></section>
+    <section id="not-watched" class="section" hidden>
+      <p id="turned-off" class="muted" hidden>The extension is turned off for this site.</p>
+      <p id="no-access" class="muted" hidden>The browser does not let the extension read this site's responses.</p>
+      <p id="local-only" class="muted">The extension reads local sites only: localhost, 127.0.0.1 and *.localhost. To find the Symfony profiles of this site, allow it to read its responses.</p>
+      <button id="watch" type="button">Allow this site</button>
+    </section>
+    <section id="not-profiled" class="section" hidden>
+      <p class="muted">This page was not profiled.</p>
+      <!-- biome-ignore lint/a11y/useValidAnchor: The profile URL is assigned before this section is shown. -->
+      <a id="latest" class="plain" target="_blank" rel="noopener">Open the latest profile</a>
+    </section>
+    <main class="request-grid">
+      <section id="page" class="page" hidden>
+        <h2>Current request</h2>
+        <!-- biome-ignore lint/a11y/useValidAnchor: The profile URL is assigned before this section is shown. -->
+        <a id="page-row" class="row" target="_blank" rel="noopener">Profiled request</a>
+        <div id="details" class="details" hidden>
+          <!-- biome-ignore lint/a11y/useValidAnchor: The exception profile URL is assigned before this link is shown. -->
+          <a id="exception" class="exception" target="_blank" rel="noopener" hidden>Exception</a>
+          <dl id="metadata" class="metadata"></dl>
+          <div id="figures" class="figures"></div>
+        </div>
+      </section>
+      <section id="requests" class="requests" hidden><h2>Requests</h2><ol id="requests-list"></ol></section>
+    </main>
+    <p id="inspector" class="inspector" hidden>Every request of this tab is in the <strong>Symfony</strong> tab of <span id="inspector-name">DevTools</span>: <kbd id="inspector-keys">Ctrl+Shift+I</kbd>.<span id="inspector-safari" hidden> Turn on <em>Show features for web developers</em> in Safari's Advanced settings first.</span></p>
+    <footer id="menu" class="menu">
+      <button id="toolbar" class="menu-item" type="button" role="switch" aria-checked="false" hidden><span>Hide Web Debug Toolbar</span><span class="switch-track" aria-hidden="true"></span></button>
+      <button id="options" class="menu-item" type="button"><span>Settings</span><svg class="gear" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 2h5l.7 2.5 2 .9 2.4-.6 2.4 4.3-1.7 1.9v2l1.7 1.9-2.4 4.3-2.4-.6-2 .9-.7 2.5h-5l-.7-2.5-2-.9-2.4.6L2 14.9 3.7 13v-2L2 9.1l2.4-4.3 2.4.6 2-.9z"/><circle cx="12" cy="12" r="3"/></svg></button>
+      <div class="about-row"><button id="about" class="menu-item" type="button">About this extension</button><a id="github" class="icon-button" href="https://github.com/symfony/browser-devtools" target="_blank" rel="noopener" aria-label="GitHub repository" title="GitHub repository"><span class="sr-only">GitHub repository</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1-4-2-6-3m12 6v-4a3 3 0 0 0-1-2c3-.4 6-2 6-7a5 5 0 0 0-1.5-3.5A5 5 0 0 0 18.5 2S17 1.5 14.5 3a13 13 0 0 0-5 0C7 1.5 5.5 2 5.5 2a5 5 0 0 0 0 3.5A5 5 0 0 0 4 9c0 5 3 6.6 6 7a3 3 0 0 0-1 2v4"/></svg></a></div>
+    </footer>
+    <dialog id="about-dialog" aria-labelledby="about-title">
+      <h3 id="about-title">Symfony Dev Tools</h3>
+      <p id="about-version" class="muted"></p>
+      <p>Symfony developer tools in the browser.</p>
+      <p>By the <a class="plain" href="https://symfony.com/contributors" target="_blank" rel="noopener">Symfony Community</a>.</p>
+      <p><a class="plain" href="https://github.com/symfony/browser-devtools" target="_blank" rel="noopener">Source code</a></p>
+      <form method="dialog"><button type="submit">Close</button></form>
+    </dialog>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
