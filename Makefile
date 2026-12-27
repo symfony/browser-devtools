@@ -1,10 +1,20 @@
 .DEFAULT_GOAL := help
-.PHONY: help install build test lint audit check clean
+.PHONY: help install build test lint audit check demo-php demo-cli demo-franken clean
 
 BROWSERS := chrome firefox safari
 
 ## Browser to target: chrome, firefox or safari (default: all)
 BROWSER ?=
+
+## Port of the demo server
+PORT ?= 8000
+
+## make demo-franken: 1 for HTTPS, with a certificate browsers do not trust
+TLS ?=
+
+ifneq ($(filter-out 1,$(TLS)),)
+$(error TLS must be 1 or empty)
+endif
 
 ifneq ($(BROWSER),)
 ifeq ($(filter $(BROWSER),$(BROWSERS)),)
@@ -25,6 +35,8 @@ help: ## Show this help
 	@printf "\n$(BOLD)Examples:$(RESET)\n"
 	@printf "  make build                 $(DIM)# all browsers$(RESET)\n"
 	@printf "  make build BROWSER=firefox $(DIM)# Firefox only$(RESET)\n"
+	@printf "  make demo-php PORT=8001    $(DIM)# demo on another port$(RESET)\n"
+	@printf "  make demo-franken TLS=1    $(DIM)# FrankenPHP demo over HTTPS$(RESET)\n"
 
 install: ## Install the development dependencies (Node.js >= 24.2)
 	@node -e 'const [M, m] = process.versions.node.split(".").map(Number); if (M < 24 || (M === 24 && m < 2)) { console.error(`Node.js >= 24.2 required, found $${process.versions.node}`); process.exit(1) }'
@@ -47,9 +59,39 @@ lint: ## Check code style, type-check the sources, build every package
 
 audit: ## Check the dependencies for known vulnerabilities
 	@npm audit --audit-level=low
+	@composer audit --working-dir=demo --locked --abandoned=fail
 
 check: test lint audit ## Run every check
 
-clean: ## Remove dist/
-	@rm -rf dist
-	@echo "Removed dist/"
+demo-php: ## Serve the demo with the PHP built-in server (PHP >= 8.4, Composer)
+	@composer install --working-dir=demo --no-interaction --quiet
+	@printf "Demo on $(GREEN)http://127.0.0.1:$(PORT)/$(RESET)\n"
+	@php -S 127.0.0.1:$(PORT) -t demo/public
+
+# HTTPS once the local CA is installed (symfony server:ca:install), HTTP otherwise.
+demo-cli: ## Serve the demo with the Symfony CLI (PHP-FPM)
+	@composer install --working-dir=demo --no-interaction --quiet
+	@symfony server:start --dir=demo --port=$(PORT)
+
+# Symfony Docker (https://github.com/dunglas/symfony-docker): FrankenPHP in
+# worker mode, with hot reload, over plain HTTP. With TLS=1, over HTTPS with a
+# certificate from Caddy's own local authority (its HTTP port then redirects to
+# port 443: use HTTPS). Compose publishes both ports: the spare one is PORT + 1.
+FRANKEN_SPARE_PORT = $(shell expr $(PORT) + 1)
+ifeq ($(TLS),1)
+FRANKEN_URL = https://localhost:$(PORT)/
+FRANKEN_ENV = HTTPS_PORT=$(PORT) HTTP3_PORT=$(PORT) HTTP_PORT=$(FRANKEN_SPARE_PORT)
+else
+FRANKEN_URL = http://localhost:$(PORT)/
+FRANKEN_ENV = SERVER_NAME=http://localhost DEFAULT_URI=$(FRANKEN_URL) HTTP_PORT=$(PORT) \
+	HTTPS_PORT=$(FRANKEN_SPARE_PORT) HTTP3_PORT=$(FRANKEN_SPARE_PORT)
+endif
+
+demo-franken: ## Serve the demo with FrankenPHP in Docker (Symfony Docker)
+	@printf "Demo on $(GREEN)$(FRANKEN_URL)$(RESET)\n"
+	@cd demo && COMPOSE_PROJECT_NAME=browser-devtools-demo IMAGES_PREFIX=browser-devtools-demo- \
+		$(FRANKEN_ENV) docker compose up --build
+
+clean: ## Remove dist/ and the demo cache
+	@rm -rf dist demo/var
+	@echo "Removed dist/ and demo/var/"
