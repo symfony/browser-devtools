@@ -1,0 +1,47 @@
+/*
+ * This file is part of the Symfony package.
+ *
+ * (c) Fabien Potencier <fabien@symfony.com>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+/* Shared page defaults; each surface keeps its own palette and density. */
+:root {
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color-scheme: light dark;
+}
+body {
+  margin: 0;
+  color: var(--fg);
+  background: var(--bg);
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.level-green {
+  --status-color: var(--green);
+}
+.level-blue {
+  --status-color: var(--blue);
+}
+.level-yellow {
+  --status-color: var(--yellow);
+}
+.level-red {
+  --status-color: var(--red);
+}

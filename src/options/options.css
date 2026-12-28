@@ -1,0 +1,259 @@
+/*
+ * This file is part of the Symfony package.
+ *
+ * (c) Fabien Potencier <fabien@symfony.com>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+@import "../shared/ui.css";
+
+:root {
+  --fg: light-dark(#18181b, #ececef);
+  /* 4.5:1 (WCAG AA) on every background of the page. */
+  --fg-soft: light-dark(#5f5f67, #a1a1aa);
+  --bg: light-dark(#ffffff, #18181b);
+  --bg-soft: light-dark(#f4f4f5, #232327);
+  --bg-strong: light-dark(#e4e4e7, #34343a);
+  --danger: light-dark(#b42318, #f97066);
+  --focus: light-dark(#2563eb, #60a5fa);
+  --radius: 10px;
+  accent-color: var(--fg);
+}
+
+body {
+  font: 14px / 1.5 var(--font);
+}
+
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 48px 24px 64px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.muted {
+  color: var(--fg-soft);
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.92em;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 40px;
+
+  & h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  & span {
+    font-size: 13px;
+  }
+}
+
+h2 {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+h2 + p {
+  margin: 0 0 16px;
+}
+
+.status {
+  margin: 0 0 24px;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 10%, var(--bg));
+}
+
+/* Sites: one collapsible row each, no frames, separated by space alone. */
+.sites {
+  display: grid;
+  gap: 2px;
+}
+
+.empty {
+  margin: 0;
+  padding: 10px 12px;
+}
+
+.site {
+  border-radius: var(--radius);
+
+  &[open] {
+    background: var(--bg-soft);
+  }
+
+  & summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: var(--radius);
+    list-style: none;
+    cursor: pointer;
+
+    &::before {
+      content: "";
+      flex-shrink: 0;
+      width: 12px;
+      height: 12px;
+      background-color: var(--fg-soft);
+      mask:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+        no-repeat center / contain;
+      rotate: -90deg;
+    }
+
+    &:hover {
+      background: var(--bg-soft);
+    }
+  }
+
+  &[open] > summary::before {
+    rotate: 0deg;
+  }
+
+  &::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+
+  &:not([open])::details-content {
+    block-size: 0;
+  }
+}
+
+.origin {
+  font: 13px / 1.5 var(--mono);
+}
+
+.state {
+  margin-left: auto;
+  font-size: 12px;
+}
+
+.settings {
+  padding: 0 12px 8px 34px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 40px;
+
+  & small {
+    font-size: 12px;
+  }
+}
+
+/* Switches: checkboxes drawn as a track with a knob, no border. */
+input[role="switch"] {
+  flex-shrink: 0;
+  width: 32px;
+  height: 18px;
+  margin: 0;
+  border-radius: 999px;
+  appearance: none;
+  background:
+    radial-gradient(circle, var(--knob) 6px, transparent 6.5px) no-repeat 0 center / 18px 18px,
+    var(--bg-strong);
+  cursor: pointer;
+  --knob: light-dark(#ffffff, #a1a1aa);
+
+  &:checked {
+    --knob: var(--bg);
+    background-position: 100% center;
+    background-color: var(--fg);
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+}
+
+.end {
+  justify-content: flex-start;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.remove {
+  color: var(--danger);
+  font-size: 13px;
+}
+
+.add {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+
+  & input {
+    flex: 1;
+    min-width: 0;
+    padding: 9px 12px;
+    border: 0;
+    border-radius: var(--radius);
+    font: inherit;
+    color: inherit;
+    background: var(--bg-soft);
+  }
+
+  & button {
+    padding: 0 16px;
+    border-radius: var(--radius);
+    font-weight: 500;
+    color: var(--bg);
+    background: var(--fg);
+  }
+}
+
+.credits {
+  margin-top: 56px;
+  font-size: 12px;
+
+  & a {
+    color: inherit;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site summary::before {
+    transition: rotate 0.2s;
+  }
+
+  .site::details-content {
+    transition:
+      block-size 0.25s ease-in-out,
+      content-visibility 0.25s allow-discrete;
+  }
+
+  input[role="switch"] {
+    transition:
+      background-position 0.15s,
+      background-color 0.15s;
+  }
+}
