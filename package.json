@@ -1,0 +1,17 @@
+{
+  "name": "symfony-browser-devtools",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Symfony developer tools in the browser.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.2"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@types/chrome": "0.3.10",
+    "fake-indexeddb": "6.2.9",
+    "typescript": "7.1.2"
+  }
+}

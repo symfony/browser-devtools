@@ -1,0 +1,49 @@
+<!-- Shaped after _profiler/search/results in Symfony 8.1.
+     Replace with a capture from the demo app: bun run fixtures -->
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Symfony Profiler</title></head>
+<body>
+<div id="main">
+  <h2>3 results found</h2>
+  <table id="search-results">
+    <thead>
+      <tr>
+        <th scope="col" class="text-center">Status</th>
+        <th scope="col">IP</th>
+        <th scope="col">Method</th>
+        <th scope="col">URL</th>
+        <th scope="col">Time</th>
+        <th scope="col">Token</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="text-center"><span class="label status-success">200</span></td>
+        <td class="nowrap">127.0.0.1</td>
+        <td class="nowrap">GET</td>
+        <td class="break-long-words"><a href="/_profiler/2a4f1c">http://127.0.0.1:8000/</a></td>
+        <td class="nowrap">16-Oct-2026 10:14:02</td>
+        <td class="nowrap"><a href="/_profiler/2a4f1c">2a4f1c</a></td>
+      </tr>
+      <tr>
+        <td class="text-center"><span class="label status-error">500</span></td>
+        <td class="nowrap">127.0.0.1</td>
+        <td class="nowrap">POST</td>
+        <td class="break-long-words"><a href="/_profiler/b91e07">http://127.0.0.1:8000/api/orders?page=2&amp;sort=desc</a></td>
+        <td class="nowrap">16-Oct-2026 10:13:48</td>
+        <td class="nowrap"><a href="/_profiler/b91e07">b91e07</a></td>
+      </tr>
+      <tr>
+        <td class="text-center"><span class="label">n/a</span></td>
+        <td class="nowrap"></td>
+        <td class="nowrap"></td>
+        <td class="break-long-words"><a href="/_profiler/c0ffee">app:import-users</a></td>
+        <td class="nowrap">16-Oct-2026 10:12:01</td>
+        <td class="nowrap"><a href="/_profiler/c0ffee">c0ffee</a></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>
