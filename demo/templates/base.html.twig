@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}Demo{% endblock %} · Symfony Dev Tools</title>
+    <link rel="stylesheet" href="/app.css" />
+    <script type="module" src="/app.js"></script>
+    {# FrankenPHP hot reload (make demo-franken): https://frankenphp.dev/docs/symfony/ #}
+    {% if app.request.server.has('FRANKENPHP_HOT_RELOAD') %}
+      <meta name="frankenphp-hot-reload:url" content="{{ app.request.server.get('FRANKENPHP_HOT_RELOAD') }}" />
+      <script src="https://cdn.jsdelivr.net/npm/idiomorph@0.8.0/dist/idiomorph.min.js" integrity="sha384-e8O/d5cD6uoo78UI/d99hf1dEsbvkgBZNIetwKEi79V9qexl0Bdc2wxEqLEaj58U" crossorigin="anonymous"></script>
+      {# Generated bundle: jsDelivr does not support integrity checks on it, so only its version is pinned. #}
+      <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload@1.0.2/+esm" type="module"></script>
+    {% endif %}
+  </head>
+  <body>
+    <header><a href="{{ path('home') }}">Symfony Dev Tools demo</a></header>
+    <main>{% block body %}{% endblock %}</main>
+  </body>
+</html>
