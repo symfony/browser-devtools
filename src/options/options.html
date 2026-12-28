@@ -1,0 +1,86 @@
+<!doctype html>
+<!--
+  This file is part of the Symfony package.
+
+  (c) Fabien Potencier <fabien@symfony.com>
+
+  For the full copyright and license information, please view the LICENSE
+  file that was distributed with this source code.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Symfony Dev Tools: options</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main>
+      <header class="brand">
+        <img src="../icons/symfony.svg" width="24" height="24" alt="" />
+        <h1>Symfony Dev Tools</h1>
+        <span id="version" class="muted"></span>
+      </header>
+
+      <p id="status" class="status" role="alert" hidden></p>
+
+      <section aria-labelledby="sites-title">
+        <h2 id="sites-title">Sites</h2>
+        <p class="muted">
+          <code>localhost</code>, <code>127.0.0.1</code> and <code>*.localhost</code> are watched as soon as they answer
+          with a profiler token. Add any other site below.
+        </p>
+
+        <div id="sites" class="sites"></div>
+        <p id="no-sites" class="muted empty" hidden>No site yet: open a Symfony application in debug mode.</p>
+
+        <form id="add" class="add">
+          <label class="sr-only" for="add-origin">Site address</label>
+          <input id="add-origin" type="url" placeholder="https://app.example.dev" autocomplete="off" required />
+          <button type="submit">Add site</button>
+        </form>
+      </section>
+
+      <template id="site-template">
+        <details class="site">
+          <summary><span class="origin"></span><span class="state muted"></span></summary>
+          <form class="settings">
+            <label class="row">
+              <span>Watch this site</span>
+              <!-- biome-ignore lint/a11y/useAriaPropsForRole: a checkbox exposes its own checked state; aria-checked would duplicate it. -->
+              <input type="checkbox" role="switch" name="enabled" />
+            </label>
+            <label class="row">
+              <span>Hide the Web Debug Toolbar <small class="muted">(DevTools still shows its data)</small></span>
+              <!-- biome-ignore lint/a11y/useAriaPropsForRole: a checkbox exposes its own checked state; aria-checked would duplicate it. -->
+              <input type="checkbox" role="switch" name="hideToolbar" />
+            </label>
+            <label class="row">
+              <span>Show requests made by other clients <small class="muted">(curl, mobile apps…)</small></span>
+              <!-- biome-ignore lint/a11y/useAriaPropsForRole: a checkbox exposes its own checked state; aria-checked would duplicate it. -->
+              <input type="checkbox" role="switch" name="poll.enabled" />
+            </label>
+            <label class="row">
+              <span class="alerts-label">Notify on server errors (5xx)</span>
+              <!-- biome-ignore lint/a11y/useAriaPropsForRole: a checkbox exposes its own checked state; aria-checked would duplicate it. -->
+              <input type="checkbox" role="switch" name="alerts.on5xx" />
+            </label>
+            <div class="row end">
+              <button type="button" class="remove">Forget this site</button>
+            </div>
+          </form>
+        </details>
+      </template>
+
+      <footer class="credits muted">
+        By the
+        <a href="https://symfony.com/contributors" target="_blank" rel="noopener">Symfony Community</a>
+        ·
+        <a href="https://github.com/symfony/browser-devtools" target="_blank" rel="noopener">Source</a>
+      </footer>
+    </main>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

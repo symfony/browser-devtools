@@ -1,0 +1,508 @@
+/*
+ * This file is part of the Symfony package.
+ *
+ * (c) Fabien Potencier <fabien@symfony.com>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+@import "../shared/ui.css";
+
+:root {
+  --bg: light-dark(#ffffff, #1b1b1d);
+  --bg-soft: light-dark(#f6f7f9, #202124);
+  --bg-hover: light-dark(#eef0f3, #2a2b2f);
+  --fg: light-dark(#1f2328, #e3e5e8);
+  /* Both greys keep 4.5:1 (WCAG AA) on every panel background, hover included. */
+  --fg-soft: light-dark(#5f6673, #9aa0a6);
+  --fg-faint: light-dark(#636a77, #8e949b);
+  --line: light-dark(#e6e8eb, #2f3135);
+  --accent: light-dark(#111827, #f1f3f4);
+  /* Status colours are text too: 4.5:1 on every background, hover included. */
+  --green: light-dark(#16733a, #3fb950);
+  --blue: light-dark(#1d4ed8, #60a5fa);
+  --yellow: light-dark(#8a5a00, #e3a008);
+  --red: light-dark(#c5221f, #ff6b6b);
+  --focus: light-dark(#3b82f6, #60a5fa);
+  --requests-width: 340px;
+  /* The filter bar and the profile header, side by side. */
+  --bar: 32px;
+  --bar-bg: color-mix(in srgb, var(--bg-soft) 50%, var(--bg));
+  /* The selection of the browser's own DevTools (Firefox inspector). */
+  --selected: light-dark(#0074e8, #204e8a);
+  /* The same blue as text or icon: the dark one is lightened to stay legible. */
+  --selected-fg: light-dark(#0074e8, #75bfff);
+  /* Its row hover (Firefox network panel); dark: the selection blended in. */
+  --hover: light-dark(#dbedff, #1c2a3e);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.requests,
+.profile {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+
+.url,
+.route,
+.figures,
+.rail-item .label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status,
+.method,
+.url,
+.time,
+.token,
+.rail-item .count {
+  font-family: var(--mono);
+}
+
+.entry .time,
+.head .method,
+.head .token {
+  font-size: 10.5px;
+}
+
+.rail-icon,
+.rail-item svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font: 11.5px / 1.35 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+.icon {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--fg-soft);
+  cursor: pointer;
+}
+
+.icon-button:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--fg);
+}
+
+.icon-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Two panes with a draggable divider: a 1px line like the rest of the
+   DevTools, with a wider invisible grab zone. */
+.split {
+  display: grid;
+  grid-template-columns: var(--requests-width) 1px 1fr;
+  height: 100%;
+  min-height: 0;
+}
+
+.divider {
+  position: relative;
+  background: var(--line);
+  cursor: col-resize;
+}
+
+.divider::before {
+  content: "";
+  position: absolute;
+  inset: 0 -4px;
+  cursor: col-resize;
+}
+
+.divider:hover,
+.divider.active,
+.divider:focus-visible {
+  background: var(--focus);
+  outline: 0;
+}
+
+/* Requests pane */
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--bar);
+  padding: 0 8px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bar-bg);
+  color: var(--fg-soft);
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  color: var(--fg);
+  background: transparent;
+  border: 0;
+  outline: 0;
+  padding: 2px 0;
+}
+
+.search input::placeholder {
+  color: var(--fg-faint);
+}
+
+/* The field and the list draw no outline: their container shows the focus. */
+.search:has(input:focus-visible),
+#entries:focus-visible:not(:has(.entry.selected)) {
+  box-shadow: inset 0 0 0 1px var(--focus);
+}
+
+#entries {
+  flex: 1;
+  overflow: auto;
+  margin: 0;
+  padding: 2px 0;
+  outline: 0;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 30px 34px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  cursor: pointer;
+}
+
+.entry:hover {
+  background: var(--hover);
+}
+
+.entry.selected {
+  background: var(--selected);
+}
+
+/* Every part of the selected row, status included, reads on the selection. */
+#entries .entry.selected,
+#entries .entry.selected :is(.status, .method, .route, .time, .unit) {
+  color: #ffffff;
+}
+
+#entries:focus-visible .entry.selected {
+  background: color-mix(in srgb, var(--selected) 80%, #000000);
+}
+
+.entry .status {
+  font-size: 11px;
+  text-align: right;
+  color: var(--status-color, var(--fg-soft));
+}
+
+.head .status {
+  color: var(--status-color, var(--fg));
+}
+
+.head .status,
+.entry.level-red .status {
+  font-weight: 600;
+}
+
+.entry .status .icon {
+  width: 12px;
+  height: 12px;
+  vertical-align: -2px;
+}
+
+.entry .method {
+  font-size: 10px;
+  color: var(--fg-soft);
+  letter-spacing: 0.02em;
+}
+
+.entry .path {
+  min-width: 0;
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  overflow: hidden;
+}
+
+.head .url {
+  flex: 0 1 auto;
+}
+
+.entry .path .route {
+  color: var(--fg-faint);
+  flex: none;
+  max-width: 45%;
+}
+
+.entry .time {
+  color: var(--fg-soft);
+  white-space: nowrap;
+}
+
+.unit {
+  margin-left: 1px;
+  color: var(--fg-faint);
+}
+
+.error {
+  margin: 0;
+  padding: 8px 12px;
+  background: var(--bg-soft);
+  color: var(--red);
+}
+
+.empty {
+  margin: 0;
+  padding: 28px 12px;
+  color: var(--fg-faint);
+  text-align: center;
+}
+
+/* Profile pane */
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--bar);
+  padding: 0 8px 0 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bar-bg);
+  min-width: 0;
+}
+
+.head .method {
+  color: var(--fg-soft);
+}
+
+.head .figures {
+  color: var(--fg-soft);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.head .token {
+  color: var(--fg-faint);
+  flex: none;
+}
+
+.body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.profile:has(#hint:not([hidden])) .body {
+  display: none;
+}
+
+/* Collector icons keep a stable row height when their labels are revealed. */
+.rail {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 52px;
+  flex: none;
+  padding: 6px 4px;
+  border-right: 1px solid var(--line);
+  overflow: auto;
+  scrollbar-width: none;
+}
+
+.rail:empty {
+  display: none;
+}
+
+.rail-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 6px 2px 14px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--fg-soft);
+  cursor: pointer;
+  font: inherit;
+}
+
+.rail-item:hover {
+  background: var(--hover);
+  color: var(--fg);
+}
+
+.rail-item.selected {
+  color: var(--selected-fg);
+}
+
+/* The profiler's icons are drawn at 1.5: the current one a touch bolder. */
+.rail-item.selected svg {
+  stroke-width: 1.75;
+}
+
+.rail-item:focus-visible {
+  outline: 1px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.rail-item.disabled {
+  color: var(--fg-faint);
+}
+
+.rail-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rail-item .label {
+  position: absolute;
+  bottom: 4px;
+  inset-inline: 2px;
+  opacity: 0;
+  font-size: 9px;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  max-width: 100%;
+}
+
+.rail-item .count {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  min-width: 14px;
+  padding: 0 4px;
+  border-radius: 7px;
+  font-size: 9px;
+  line-height: 14px;
+  text-align: center;
+  background: var(--line);
+  color: var(--fg);
+}
+
+/* Before the embedded page reports its menu there are no icons: the count
+   sits next to the label instead of over an empty corner. */
+.rail-item:not(:has(svg)) {
+  flex-direction: row;
+  justify-content: center;
+  gap: 4px;
+  padding-block: 7px;
+
+  & .rail-icon {
+    display: none;
+  }
+  & .label,
+  & .count {
+    position: static;
+  }
+  & .label {
+    opacity: 1;
+  }
+}
+
+/* The current panel always shows its name. */
+.rail-item:hover .label,
+.rail-item:focus-visible .label,
+.rail-item.selected .label {
+  opacity: 1;
+}
+
+.rail-item:is(.level-red, .level-yellow) .count {
+  background: var(--status-color);
+  /* The dark theme's status colours are light: dark text on them. */
+  color: light-dark(#ffffff, #1b1b1d);
+}
+
+#frame {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: var(--bg);
+}
+
+/* Explicit display rules must preserve the selected-profile hidden state. */
+.head[hidden] {
+  display: none;
+}
+
+#frame-warning:not([hidden]) {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  padding: clamp(16px, 5%, 48px);
+  align-self: center;
+  max-height: 100%;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+#frame-warning strong {
+  font-size: 14px;
+}
+
+#frame-reason {
+  color: var(--fg-soft);
+  margin: 8px 0 18px;
+}
+
+.frame-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.frame-actions > * {
+  padding: 5px 10px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: var(--bg-soft);
+  text-decoration: none;
+}
+
+.frame-actions a {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.frame-actions > :hover {
+  text-decoration: underline;
+}

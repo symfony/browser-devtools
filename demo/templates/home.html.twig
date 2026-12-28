@@ -1,0 +1,49 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Scenarios{% endblock %}
+
+{% block body %}
+  <h1>Scenarios</h1>
+  <p>
+    Each link or button below produces one kind of profile. Open the DevTools, then the
+    <strong>Symfony</strong> panel, and follow them.
+  </p>
+  {% if app.request.query.has('sent') %}
+    <p class="notice">The form was posted, then redirected here.</p>
+  {% endif %}
+
+  <h2>Pages</h2>
+  <ul>
+    <li><a href="{{ path('slow') }}">Slow response</a>: 400 ms, with a custom timeline event</li>
+    <li><a href="{{ path('logs') }}">Logs</a>: a deprecation, a warning and an error</li>
+    <li><a href="{{ path('redirect') }}">Redirect</a>: a 302 back to this page</li>
+    <li><a href="/missing">Missing page</a>: a 404</li>
+    <li><a href="{{ path('error') }}">Error</a>: a 500 with an exception</li>
+  </ul>
+
+  <h2>Requests from the page</h2>
+  <p>This page loads the items with <code>fetch()</code> when it opens.</p>
+  <div class="actions">
+    <button type="button" data-method="GET" data-url="{{ path('api_items') }}">Load items</button>
+    <button type="button" data-method="POST" data-url="{{ path('api_items_create') }}">Create an item</button>
+    <button type="button" data-method="POST" data-url="{{ path('api_fail') }}">Call a failing endpoint</button>
+  </div>
+  <output id="result" aria-live="polite"></output>
+
+  <h2>Requests to another origin</h2>
+  <p>
+    These call the demo on its other address (<code>127.0.0.1</code> and <code>localhost</code> swap):
+    another origin for the browser, which applies CORS. The POST calls send JSON, which needs a preflight.
+  </p>
+  <div class="actions">
+    <button type="button" data-method="GET" data-url="{{ path('cross_origin_allowed') }}" data-cross-origin>Allowed by CORS</button>
+    <button type="button" data-method="POST" data-url="{{ path('cross_origin_allowed') }}" data-cross-origin>Allowed POST</button>
+    <button type="button" data-method="GET" data-url="{{ path('cross_origin_blocked') }}" data-cross-origin>Blocked by CORS</button>
+    <button type="button" data-method="POST" data-url="{{ path('cross_origin_blocked') }}" data-cross-origin>Blocked POST</button>
+  </div>
+
+  <h2>Form</h2>
+  <form method="post" action="{{ path('form') }}">
+    <button type="submit">Post the form</button> then follow the 303 redirect
+  </form>
+{% endblock %}
